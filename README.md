@@ -1,9 +1,5 @@
 # 🌱 Carbon-Aware Dynamic Model Routing for Sustainable AI Inference
 
-[![Python](https://shields.io)](https://python.org)
-[![PyTorch](https://shields.io)](https://pytorch.org)
-[![Gymnasium](https://shields.io)](https://farama.org)
-
 A Deep Reinforcement Learning framework that dynamically routes incoming AI inference queries across **Small Eco**, **Medium**, and **Large Frontier** models in real time—balancing response accuracy against diurnal solar grid carbon intensity, server queue backlogs, and GPU thermal limits.
 
 > **Author:** Sri Gurubaghuvela D, Ph.D. Research Scholar (HTRA), Dept. of Computer Science and Engineering, NIT Tiruchirappalli (NIT-T).
@@ -27,22 +23,22 @@ Static `If-Else` heuristics (e.g., *use the Large Model whenever grid carbon is 
   * `1`: Medium Balanced Model
   * `2`: Large Heavy-Model
 * **Reward Function ($\mathcal{R}$):**
-  $$R_t = R_{\text{accuracy}}(a_t) - 2.2 \cdot (P_{a_t} \cdot c_t) - 5.0 \cdot \mathbb{I}(q_{t+1} \ge 0.95) - 4.0 \cdot \mathbb{I}(T_{t+1} \ge 0.90)$$
+  $$R_t = R_{\text{accuracy}}(a_t) - 1.6 \cdot (P_{a_t} \cdot c_t) - 5.0 \cdot \mathbb{I}(q_{t+1} \ge 0.95) - 4.0 \cdot \mathbb{I}(T_{t+1} \ge 0.90)$$
 
 ---
 
 ## 📊 Experimental Results (100 Unseen 24-Hour Episodes)
 
-| Algorithm | Avg Reward | Raw Accuracy | Carbon Used | Queue Crashes | Thermal Throttles |
+| Algorithm | Avg Reward | Accuracy | Carbon Used | Queue Crashes | Thermal Throttles |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Rule-Based (`If-Else`)** | `-247.02` | **273.2** | **31.95** | `42.02` | `59.96` |
-| **Deep SARSA (On-Policy)** | `160.34` | `266.3` | `40.14` | `0.62` | `3.64` |
-| **Standard DQN (Off-Policy)** | `173.91` | `265.4` | `40.49` | `0.49` | **0.00** |
-| **Double DQN (Proposed)** | **174.22** | `259.6` | `38.18` | **0.26** | `0.03` |
+| **Rule-Based (`If-Else`)** | `-227.85` | `273.2` | **31.95** | `42.02` | `59.96` |
+| **Deep SARSA (On-Policy)** | **201.82** | `270.3` | `41.44` | **0.44** | **0.00** |
+| **Standard DQN (Off-Policy)** | `199.03` | `271.5` | `43.78` | `0.49` | **0.00** |
+| **Double DQN (Proposed)** | `201.62` | **273.8** | `43.41` | `0.53` | `0.01` |
 
 ### Key Highlights
-* **99.7% Reduction in System Failures:** Double DQN cuts queue crashes and thermal throttles from `101.98` total violations/day down to `0.29`, while keeping accuracy within `< 5%` of the reckless heuristic.
-* **Deadly Triad Stabilization:** Decoupling action selection and target evaluation in Double DQN eliminates Q-value overestimation bias observed in Standard DQN.
+* **Higher Accuracy & 99.5% Fewer Failures:** Double DQN achieves the highest accuracy (`273.8` vs. `273.2`) while cutting total system violations from `101.98` per day down to `0.54` (`+429.47` reward gain over the `If-Else` rule).
+* **Deadly Triad Stabilization:** Double DQN outperforms Standard DQN in both cumulative reward (`201.62` vs. `199.03`) and inference accuracy (`273.8` vs. `271.5`) while using less carbon (`43.41` vs. `43.78`).
 
 ---
 
