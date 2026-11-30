@@ -1,4 +1,4 @@
-# 🌱 Carbon-Aware Dynamic Model Routing for Sustainable AI Inference
+# Carbon-Aware Dynamic Model Routing for Sustainable AI Inference
 
 A Deep Reinforcement Learning framework that dynamically routes incoming AI inference queries across **Small Eco**, **Medium**, and **Large Frontier** models in real time—balancing response accuracy against diurnal solar grid carbon intensity, server queue backlogs, and GPU thermal limits.
 
@@ -6,7 +6,7 @@ A Deep Reinforcement Learning framework that dynamically routes incoming AI infe
 
 ---
 
-## 📌 Problem Overview & Why RL is Mandatory
+## Problem Overview & Why RL is Mandatory
 Modern AI data centers face a sequential multi-objective trade-off:
 * **Large Frontier Models** deliver peak accuracy (`+3.0`) but consume high power (`1.00`), clear queues slowly (`0.12`), and heat up GPUs (`+0.09`).
 * **Small Eco-Models** clear queues rapidly (`0.32`) with low power (`0.20`) and active GPU cooling (`-0.07`), at lower accuracy (`+1.0`).
@@ -16,7 +16,7 @@ Static `If-Else` heuristics (e.g., *use the Large Model whenever grid carbon is 
 
 ---
 
-## 🧠 MDP Formulation (`CarbonAwareGreenAIEnv`)
+## MDP Formulation (`CarbonAwareGreenAIEnv`)
 * **State Space ($\mathcal{S} \in [0,1]^4$):** `[queue_level, carbon_intensity, time_of_day, gpu_temperature]`
 * **Action Space ($\mathcal{A} = \{0, 1, 2\}$):**
   * `0`: Small Eco-Model
@@ -27,7 +27,7 @@ Static `If-Else` heuristics (e.g., *use the Large Model whenever grid carbon is 
 
 ---
 
-## 📊 Experimental Results (100 Unseen 24-Hour Episodes)
+## Experimental Results (100 Unseen 24-Hour Episodes)
 
 | Algorithm | Avg Reward | Accuracy | Carbon Used | Queue Crashes | Thermal Throttles |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -42,7 +42,7 @@ Static `If-Else` heuristics (e.g., *use the Large Model whenever grid carbon is 
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 ```bash
 git clone https://github.com<your-username>/carbon-aware-rl-model-routing.git
 cd carbon-aware-rl-model-routing
